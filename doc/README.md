@@ -90,6 +90,21 @@ Background work runs inside an explicit trip session the user starts before leav
 - **No continuous scanning:** Bluetooth discovery runs only while pairing devices, not in the background; after pairing, the session exchanges small data with known peers.
 - **Ends explicitly:** the user ends the session on return, which also triggers a final sync.
 
+### Transport
+
+The safety mesh runs on BLE as its always-on backbone. Wi-Fi Direct / Aware spins up on demand for audio, video, and media, then tears down.
+
+| Dimension                     | BLE             | Bluetooth Classic | Wi-Fi Direct / Aware |
+| ----------------------------- | --------------- | ----------------- | -------------------- |
+| Throughput                    | Low             | Medium            | High                 |
+| Range                         | Short           | Short             | Short to medium      |
+| Power draw                    | Very low        | Medium            | High                 |
+| Media (audio/video)           | No              | Limited           | Yes                  |
+| Small data (location, alerts) | Ideal           | Workable          | Overkill             |
+| Topology                      | Meshable        | Point-to-point    | Peer-to-peer groups  |
+| Background on iOS             | Restricted      | Restricted        | Very restricted      |
+| Best role here                | Safety backbone | Legacy audio      | On-demand media      |
+
 ## Features
 
 - Connect
