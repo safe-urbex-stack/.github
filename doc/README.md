@@ -31,6 +31,8 @@ Rules:
 - carry your own safety gear; the app is a backup, not a rescue service
 - respect that peers nearby may relay your messages, and relay theirs in turn
 
+Automatic escalation to authorities is a feature the user controls. It is configurable and on by default; the user can change its thresholds or turn it off. The app is a safety aid, not a guaranteed rescue service, and users accept responsibility for their own decisions.
+
 Our features are compatible with both transmission models:
 
 - internet
@@ -93,22 +95,24 @@ More capabilities can be added over time, since this is a fully open-source solu
   - when peer alerts
   - when you/peer losing internet (go back to sync your info)
   - when sudden weather changes
-  - no central server connectivity triggers (>= x hours => automatic emergency contacts emails, >= 2\*x => authorities)
+  - no central server connectivity triggers (>= x hours => automatic emergency contacts emails, >= 2\*x => authorities; x set by the user within allowed thresholds; escalation configurable, default on)
 - Alerts (foreground, user-triggered events)
   - create alert report
   - ask if peer okay
-  - have the SOS button in-app
+  - alert peers (over Bluetooth or cellular; different from SOS)
+  - SOS button (to satellite or authorities)
 - Communication
   - p2p communication until the first device finds cell signal
     - send to all nearby phones
     - cache in all nearby phones (if needed)
     - first to get access to send the server data, send it
     - correct retries and syncs
+    - delivery confirmation / acknowledgement (sender knows if it got through)
   - routing between cell singal and bluethoot
 - Messages (p2p/server, configurable)
   - conversations
   - temporary messages
-  - p2p audio/video calls
+  - audio/video calls (like regular calls, e.g. WhatsApp)
   - share location
   - share screen
 - Events
