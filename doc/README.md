@@ -80,6 +80,16 @@ Clients can either:
 
 More capabilities can be added over time, since this is a fully open-source solution that is easy to integrate with other systems, such as Django servers.
 
+### Trip session
+
+Background work runs inside an explicit trip session the user starts before leaving. The session is what lets the app keep working for hours while backgrounded, and it matches what mobile operating systems sanction for navigation and fitness apps.
+
+- **User-started:** the user opens a session for a trip; all background safety work runs for its duration.
+- **Android:** a foreground service with an ongoing notification keeps the app alive.
+- **iOS:** the location background mode keeps the app alive.
+- **No continuous scanning:** Bluetooth discovery runs only while pairing devices, not in the background; after pairing, the session exchanges small data with known peers.
+- **Ends explicitly:** the user ends the session on return, which also triggers a final sync.
+
 ## Features
 
 - Connect
@@ -100,7 +110,7 @@ More capabilities can be added over time, since this is a fully open-source solu
   - create alert report
   - ask if peer okay
   - alert peers (over Bluetooth or cellular; different from SOS)
-  - SOS button (to satellite or authorities)
+  - SOS button (handled by the phone over cellular data; does not work without it)
 - Communication
   - p2p communication until the first device finds cell signal
     - send to all nearby phones
