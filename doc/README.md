@@ -134,6 +134,7 @@ More capabilities can be added over time, since this is a fully open-source solu
   - personal stats
 - Pages
   - static readme pages about urbex topics (news, protection, weapons, typical watch-outs, what signs mean)
+  - strong terms that protects me. the user is mandated, to give a correct acknowledgement back to us, otherwise, legal issues on him
 
 ## Outside of Scope
 
@@ -148,3 +149,17 @@ More capabilities can be added over time, since this is a fully open-source solu
 
 - Onboarding and group formation: you have "create accounts" and "create events," but nothing on how a group is formed before a trip (invite peers, join an event, exchange keys while you still have signal). This is the precondition for everything offline. It's the most important missing piece.
 - Trust and key management lifecycle: key exchange is mentioned, but not revocation, device loss, re-keying, or what happens when someone's phone is lost/stolen mid-trip. For a safety+privacy product this matters.
+
+## big challenges
+
+- multi-hop ble
+- ordering with no server
+- ble short
+
+## very big challenges
+
+- os restrictions
+- application
+  - platform integration: i want the system to be integrable with other apps
+  - for client side will use flutter => platforms = android/web/windows/linux and if possible ios
+- ble VS lora
