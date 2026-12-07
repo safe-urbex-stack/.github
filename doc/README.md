@@ -36,7 +36,7 @@ Our features are compatible with both transmission models:
 - internet
 - bluethooth
 
-We sync local data with the remote server whenever possible (using all the available techniques like partial writes and so on.
+We sync local data with the remote server whenever possible, using all the available techniques like partial writes.
 
 ### Maps
 
@@ -83,15 +83,17 @@ More capabilities can be added over time, since this is a fully open-source solu
 - Connect
   - create accounts
   - create events
-- Safety (background, user-triggered events)
+- Safety (background, app-managed mechanisms)
   - emergency contacts
   - background location sharing (with peers (by default), server (if checked))
   - background incident/fall detection
+    - "cancel / I'm fine" countdown before any escalation
+  - battery policy (duty-cycle radios and location, low-battery degraded mode)
 - Warnings (background, app-triggered events)
   - when peer alerts
   - when you/peer losing internet (go back to sync your info)
   - when sudden weather changes
-  - no central server connectivity triggers (>= x hours => automatic emergency contacts emails, >= 2*x => authorities)
+  - no central server connectivity triggers (>= x hours => automatic emergency contacts emails, >= 2\*x => authorities)
 - Alerts (foreground, user-triggered events)
   - create alert report
   - ask if peer okay
@@ -137,3 +139,8 @@ More capabilities can be added over time, since this is a fully open-source solu
   - build the place map
 - Statistics
   - heartbeat
+
+## Solve Later
+
+- Onboarding and group formation: you have "create accounts" and "create events," but nothing on how a group is formed before a trip (invite peers, join an event, exchange keys while you still have signal). This is the precondition for everything offline. It's the most important missing piece.
+- Trust and key management lifecycle: key exchange is mentioned, but not revocation, device loss, re-keying, or what happens when someone's phone is lost/stolen mid-trip. For a safety+privacy product this matters.
