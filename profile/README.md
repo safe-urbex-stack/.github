@@ -9,7 +9,7 @@ See [documentation](https://github.com/varful-stack/.github).
 - **Existing problem:** people exploring caves, abandoned sites, and remote trails lose contact exactly where an accident is most likely and help is furthest away.
 - **Original solution:** a safety app that keeps a group reachable and accounted for with no cell signal and no Wi-Fi, over a phone-to-phone mesh.
 
-## Overall goal
+## Summary
 
 Safe Urbex prevents danger in unstable, off-grid environments. The core idea: phones talk directly to each other over a local mesh, detect when something goes wrong, and carry the alert out to the network as soon as any device regains a connection. A central server handles only identity, key exchange, and sync, and never reads user data.
 
@@ -20,7 +20,7 @@ How I imagined solving it:
 - **Store-and-forward relay:** alerts hop peer-to-peer and cache on nearby phones until one reaches signal and syncs to the server.
 - **Reusable engine:** a Flutter package holding the whole mobile engine, consumed by a thin app, so self-hosting clients integrate it through a simple API.
 
-## Features with the most engineering work
+## Some Features
 
 - **BLE mesh relay:** multi-hop store-and-forward with dedup, loop avoidance, TTL, and retries.
 - **Offline sync:** partial writes and conflict resolution between local storage and the server.
