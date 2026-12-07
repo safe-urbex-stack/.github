@@ -8,35 +8,35 @@ Safe Urbex keeps a group reachable and accounted for when there is no cell signa
 
 Main goals:
 
-- danger prevention in unstable environment by:
+- **Danger prevention:** keep an unstable-environment group safe when infrastructure fails, by:
   - using mesh communication when infrastructure is unavailable
   - sharing location with peers in the background, and with the server only when the user opts in
   - detecting incidents and falls, and raising SOS and emergency-contact alerts
   - relaying alerts peer-to-peer until one device reaches cell signal and syncs them to the server
   - escalating automatically to the emergency list, then to authorities, when a device stays out of contact with the server past a set time
   - warning others about hazards: weather changes, animals, unstable trails, terrain, and medical incidents
-- easy to integrate with other systems having users (e.g. django server)
+- **Easy integration:** plug into other systems that have users (e.g. Django server).
 
 ### Responsibility
 
-Our users are not babies and total responsible for themselves. No central server decrypts their conversations for 112 support.
+Our users are not babies and totally responsible for themselves. No central server decrypts their conversations for 112 support.
 
 Rules:
 
-- don't go if not allowed
-- don't harm and cause others bad times
-- don't take/change/put anything where you go
-- tell someone your plan and expected return time before you leave
-- keep your own emergency contacts and medical info up to date
-- carry your own safety gear; the app is a backup, not a rescue service
-- respect that peers nearby may relay your messages, and relay theirs in turn
+- **Permission first:** don't go if not allowed.
+- **No harm:** don't harm or cause others bad times.
+- **Leave untouched:** don't take, change, or put anything where you go.
+- **Share your plan:** tell someone your route and return time before you leave.
+- **Stay current:** keep your emergency contacts and medical info up to date.
+- **Carry gear:** bring your own safety gear; the app is a backup, not a rescue service.
+- **Relay fairly:** peers may relay your messages, so relay theirs in turn.
 
-Automatic escalation to authorities is a feature the user controls. It is configurable and on by default; the user can change its thresholds or turn it off. The app is a safety aid, not a guaranteed rescue service, and users accept responsibility for their own decisions.
+Automatic escalation to authorities is a feature the user controls. It is configurable and on by default; the user can change its thresholds or turn it off. The app is a safety aid, not a guaranteed rescue service, and users accept responsibility for their own decisions. Strong terms and conditions protect us: the user is required to send back a correct acknowledgement, and failing to do so puts the legal responsibility on them.
 
 Our features are compatible with both transmission models:
 
 - internet
-- bluethooth
+- bluetooth
 
 We sync local data with the remote server whenever possible, using all the available techniques like partial writes.
 
@@ -48,7 +48,7 @@ The goals of the application don't include to build, store, or maintain maps. Ex
 - https://varful.ro/harta/
 - https://urbexology.com/
 
-Instead of building our own map, we build a dedicated integrations for all these map providers, preventing solution (re-)duplication.
+Instead of building our own map, we build dedicated integrations for all these map providers, preventing solution (re-)duplication.
 
 Services like:
 
@@ -59,8 +59,7 @@ are still used but with other purposes (e.g. estimate movement with no external 
 
 ### Hosting
 
-The architecture mixes peer-to-peer and client-server, in the style of WebRTC: peers exchange messages, audio, and video directly, while a central server
-handles the few things peers cannot do for themselves.
+The architecture mixes peer-to-peer and client-server, in the style of WebRTC: peers exchange messages, audio, and video directly, while a central server handles the few things peers cannot do for themselves.
 
 The server is needed for:
 
@@ -75,6 +74,9 @@ Clients can either:
 
 - self-host the central server
   - and integrate it with their own users or identity providers
+  - we host our own instance; clients may configure and run their own
+  - mobile is split in two layers: a Flutter package holding the whole mobile engine, and a thin app implementing that package
+  - self-hosting clients download our Flutter package and use it in their own apps through a simple API
 - use the instance we provide
   - for users who want something simple with no setup
 
@@ -97,7 +99,7 @@ The safety mesh runs on BLE as its always-on backbone. Wi-Fi Direct / Aware spin
 | Dimension                     | BLE             | Bluetooth Classic | Wi-Fi Direct / Aware |
 | ----------------------------- | --------------- | ----------------- | -------------------- |
 | Throughput                    | Low             | Medium            | High                 |
-| Range                         | Short           | Short             | Short to medium      |
+| Range                         | ~10–30 m        | ~10–30 m          | ~50–100 m            |
 | Power draw                    | Very low        | Medium            | High                 |
 | Media (audio/video)           | No              | Limited           | Yes                  |
 | Small data (location, alerts) | Ideal           | Workable          | Overkill             |
@@ -133,7 +135,7 @@ The safety mesh runs on BLE as its always-on backbone. Wi-Fi Direct / Aware spin
     - first to get access to send the server data, send it
     - correct retries and syncs
     - delivery confirmation / acknowledgement (sender knows if it got through)
-  - routing between cell singal and bluethoot
+  - routing between cell signal and bluetooth
 - Messages (p2p/server, configurable)
   - conversations
   - temporary messages
@@ -159,7 +161,6 @@ The safety mesh runs on BLE as its always-on backbone. Wi-Fi Direct / Aware spin
   - personal stats
 - Pages
   - static readme pages about urbex topics (news, protection, weapons, typical watch-outs, what signs mean)
-  - strong terms that protects me. the user is mandated, to give a correct acknowledgement back to us, otherwise, legal issues on him
 
 ## Outside of Scope
 
@@ -170,22 +171,17 @@ The safety mesh runs on BLE as its always-on backbone. Wi-Fi Direct / Aware spin
 - Statistics
   - heartbeat
 
-## Solve Later
+## Challenges
 
-- Onboarding and group formation: you have "create accounts" and "create events," but nothing on how a group is formed before a trip (invite peers, join an event, exchange keys while you still have signal). This is the precondition for everything offline. It's the most important missing piece.
-- Trust and key management lifecycle: key exchange is mentioned, but not revocation, device loss, re-keying, or what happens when someone's phone is lost/stolen mid-trip. For a safety+privacy product this matters.
+- **Onboarding and group formation:** how a group forms before a trip (invite peers, join an event, exchange keys while still on signal). This is the precondition for everything offline, and the most important missing piece.
+- **Trust and key lifecycle:** beyond key exchange, we need revocation, re-keying, and handling a device lost or stolen mid-trip. Matters for a safety and privacy product.
 
-## big challenges
+## Hard
 
-- ble short range
-- ble multiple hopss
-- time ordering with no server
+- **BLE range:** short reach, worse through rock and concrete.
+- **BLE mesh:** multiple hops with relay, dedup, loop avoidance, and TTL.
+- **Time ordering:** ordering events and messages with no authoritative server clock.
 
-## very big challenges
+## Very Hard
 
-- os restrictions
-  - a safety session: a foreground service on Android with an ongoing notification ("Safe Urbex session active"), and the location background mode on iOS. This is exactly how fitness and nav apps survive for hours
-- application
-  - platform integration: i want the system to be integrable with other apps
-  - for client side will use flutter => platforms = android/web/windows/linux and if possible ios
-- ble VS lora
+- **OS restrictions:** background limits, addressed by the trip session (Android foreground service with an ongoing notification, iOS location background mode), the same way fitness and navigation apps survive for hours.
