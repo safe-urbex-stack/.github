@@ -152,13 +152,14 @@ More capabilities can be added over time, since this is a fully open-source solu
 
 ## big challenges
 
-- multi-hop ble
-- ordering with no server
-- ble short
+- ble short range
+- ble multiple hopss
+- time ordering with no server
 
 ## very big challenges
 
 - os restrictions
+  - a safety session: a foreground service on Android with an ongoing notification ("Safe Urbex session active"), and the location background mode on iOS. This is exactly how fitness and nav apps survive for hours
 - application
   - platform integration: i want the system to be integrable with other apps
   - for client side will use flutter => platforms = android/web/windows/linux and if possible ios
